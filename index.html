@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theme Studio - Criador de Temas</title>
+  <style>
+    :root {
+      --bg-app: #0d0f14;
+      --bg-panel: #151921;
+      --bg-card: #1d2330;
+      --border: #2a3242;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    header {
+      height: 58px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: #273042;
+      border-color: #3d4a63;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 330px 1fr 290px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel.right {
+      border-right: none;
+      border-left: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    label span.val {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      width: 36px;
+      height: 28px;
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    input[type="color"]::-webkit-color-swatch {
+      border: none;
+      border-radius: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-app);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-radius: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* Presets Grid */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .preset-card {
+      height: 62px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 6px 8px;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .preset-card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,0.4);
+    }
+
+    .preset-card span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+      z-index: 2;
+    }
+
+    /* Preview Stage */
+    .stage-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background: radial-gradient(circle at center, #141821 0%, #090b0f 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .canvas-container {
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bg-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: filter 0.1s ease, background 0.2s ease;
+      z-index: 1;
+    }
+
+    .overlay-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .vignette-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .grain-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.18) 1px, transparent 0);
+      background-size: 4px 4px;
+    }
+
+    .preview-box {
+      position: relative;
+      z-index: 5;
+      width: 78%;
+      padding: 40px;
+      text-align: center;
+      border-radius: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .preview-sample-title {
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      user-select: none;
+    }
+
+    .preview-sample-sub {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      opacity: 0.78;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    .stage-footer {
+      margin-top: 14px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 16px;
+    }
+
+    /* Saved Themes List */
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .saved-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .saved-item:hover {
+      border-color: var(--accent);
+    }
+
+    .saved-item-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .saved-swatch {
+      width: 28px;
+      height: 20px;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .saved-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .delete-btn {
+      padding: 3px 7px;
+      font-size: 0.72rem;
+      background: transparent;
+      border: none;
+      color: #ef4444;
+    }
+
+    .delete-btn:hover {
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #2d3748; border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      Theme Studio <span>Beta</span>
+    </div>
+    <div class="header-actions">
+      <button id="btnReset">Resetar</button>
+      <button id="btnImport">Importar JSON</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" />
+      <button id="btnExport">Exportar JSON</button>
+      <button id="btnSave" class="primary">Salvar Tema</button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Left Panel: Fundo & Efeitos -->
+    <aside class="panel">
+      <div>
+        <div class="section-title">Identificação</div>
+        <div class="field">
+          <label>Nome do Tema</label>
+          <input type="text" id="themeName" value="Noite Moderna" />
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">Plano de Fundo</div>
+        <div class="tabs">
+          <button class="tab-btn active" data-bgtype="gradient">Gradiente</button>
+          <button class="tab-btn" data-bgtype="solid">Sólida</button>
+          <button class="tab-btn" data-bgtype="image">Imagem</button>
+        </div>
+      </div>
+
+      <!-- Solid Controls -->
+      <div id="ctrlSolid" class="control-group" style="display:none;">
+        <div class="field-row">
+          <label>Cor Sólida</label>
+          <input type="color" id="solidColor" value="#0f172a" />
+        </div>
+      </div>
+
+      <!-- Gradient Controls -->
+      <div id="ctrlGradient" class="control-group">
+        <div class="field-row">
+          <label>Cor Inicial</label>
+          <input type="color" id="gradColor1" value="#0f2027" />
+        </div>
+        <div class="field-row">
+          <label>Cor Final</label>
+          <input type="color" id="gradColor2" value="#2c5364" />
+        </div>
+        <div class="field">
+          <label>Ângulo <span class="val" id="valGradAngle">135°</span></label>
+          <input type="range" id="gradAngle" min="0" max="360" value="135" />
+        </div>
+      </div>
+
+      <!-- Image Controls -->
+      <div id="ctrlImage" class="control-group" style="display:none;">
+        <div class="field">
+          <label>Carregar Imagem Local</label>
+          <input type="file" id="bgImageFile" accept="image/*" style="font-size:0.75rem;" />
+        </div>
+        <div class="field">
+          <label>Ou URL da Imagem</label>
+          <input type="text" id="bgImageUrl" placeholder="https://..." />
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">Camada de Sobreposição & Efeitos</div>
+        <div class="control-group">
+          <div class="field-row">
+            <label>Cor do Overlay</label>
+            <input type="color" id="overlayColor" value="#000000" />
+          </div>
+          <div class="field">
+            <label>Opacidade do Overlay <span class="val" id="valOverlayOpacity">30%</span></label>
+            <input type="range" id="overlayOpacity" min="0" max="90" value="30" />
+          </div>
+          <div class="field">
+            <label>Desfoque do Fundo (Blur) <span class="val" id="valBlur">0px</span></label>
+            <input type="range" id="bgBlur" min="0" max="24" value="0" />
+          </div>
+          <div class="field">
+            <label>Brilho <span class="val" id="valBrightness">100%</span></label>
+            <input type="range" id="bgBrightness" min="30" max="160" value="100" />
+          </div>
+          <div class="field">
+            <label>Saturação <span class="val" id="valSaturation">110%</span></label>
+            <input type="range" id="bgSaturation" min="0" max="200" value="110" />
+          </div>
+          <div class="field">
+            <label>Vinheta nas Bordas <span class="val" id="valVignette">45%</span></label>
+            <input type="range" id="vignette" min="0" max="95" value="45" />
+          </div>
+          <div class="field">
+            <label>Granulação (Grain) <span class="val" id="valGrain">0%</span></label>
+            <input type="range" id="grain" min="0" max="60" value="0" />
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Stage: Live 16:9 Preview -->
+    <main class="stage-wrapper">
+      <div class="canvas-container" id="stage">
+        <div class="bg-layer" id="bgLayer"></div>
+        <div class="overlay-layer" id="overlayLayer"></div>
+        <div class="vignette-layer" id="vignetteLayer"></div>
+        <div class="grain-layer" id="grainLayer"></div>
+
+        <div class="preview-box" id="previewBox">
+          <div class="preview-sample-title" id="previewTitle">
+            Pré-visualização do Tema
+          </div>
+          <div class="preview-sample-sub" id="previewSub">
+            Proporção 16:9 • Estilo & Efeitos
+          </div>
+        </div>
+      </div>
+      <div class="stage-footer">
+        <span>Modo: Criação de Temas</span>
+        <span id="resolutionInfo">16:9 Widescreen</span>
+      </div>
+    </main>
+
+    <!-- Right Panel: Tipografia, Caixa & Presets -->
+    <aside class="panel right">
+      <div>
+        <div class="section-title">Tipografia & Cores do Tema</div>
+        <div class="control-group">
+          <div class="field">
+            <label>Família da Fonte</label>
+            <select id="fontFamily">
+              <option value="'Inter', sans-serif">Inter (Moderna)</option>
+              <option value="Georgia, serif">Georgia (Clássica / Serif)</option>
+              <option value="'Trebuchet MS', sans-serif">Trebuchet (Limpa)</option>
+              <option value="'Courier New', monospace">Monospace (Técnica)</option>
+              <option value="Impact, sans-serif">Impact (Forte)</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label>Cor Principal</label>
+            <input type="color" id="textColor" value="#ffffff" />
+          </div>
+          <div class="field">
+            <label>Tamanho da Amostra <span class="val" id="valFontSize">42px</span></label>
+            <input type="range" id="fontSize" min="24" max="72" value="42" />
+          </div>
+          <div class="field">
+            <label>Sombra do Texto <span class="val" id="valTextShadow">16px</span></label>
+            <input type="range" id="textShadow" min="0" max="40" value="16" />
+          </div>
+          <div class="field">
+            <label>Cartão / Fundo do Texto <span class="val" id="valCardOpacity">0%</span></label>
+            <input type="range" id="cardOpacity" min="0" max="85" value="0" />
+          </div>
+          <div class="field">
+            <label>Glassmorphism (Blur Caixa) <span class="val" id="valCardBlur">0px</span></label>
+            <input type="range" id="cardBlur" min="0" max="20" value="0" />
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title">Presets Rápidos</div>
+        <div class="presets-grid" id="presetsGrid"></div>
+      </div>
+
+      <div>
+        <div class="section-title">Meus Temas Salvos</div>
+        <div class="saved-list" id="savedList">
+          <div style="font-size:0.78rem; color:var(--text-muted);">Nenhum tema salvo ainda.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const defaultState = {
+      name: 'Noite Moderna',
+      bgType: 'gradient',
+      solidColor: '#0f172a',
+      gradColor1: '#0f2027',
+      gradColor2: '#2c5364',
+      gradAngle: 135,
+      bgImage: '',
+      overlayColor: '#000000',
+      overlayOpacity: 30,
+      bgBlur: 0,
+      bgBrightness: 100,
+      bgSaturation: 110,
+      vignette: 45,
+      grain: 0,
+      fontFamily: "'Inter', sans-serif",
+      textColor: '#ffffff',
+      fontSize: 42,
+      textShadow: 16,
+      cardOpacity: 0,
+      cardBlur: 0
+    };
+
+    const presets = [
+      {
+        name: 'Azul Real',
+        gradColor1: '#091936',
+        gradColor2: '#1d4ed8',
+        gradAngle: 145,
+        overlayOpacity: 20,
+        vignette: 50,
+        textColor: '#ffffff'
+      },
+      {
+        name: 'Âmbar Dourado',
+        gradColor1: '#1a120b',
+        gradColor2: '#854d0e',
+        gradAngle: 120,
+        overlayOpacity: 25,
+        vignette: 55,
+        textColor: '#fef3c7'
+      },
+      {
+        name: 'Púrpura Deep',
+        gradColor1: '#140b24',
+        gradColor2: '#6b21a8',
+        gradAngle: 135,
+        overlayOpacity: 25,
+        vignette: 45,
+        textColor: '#faf5ff'
+      },
+      {
+        name: 'Minimal Claro',
+        gradColor1: '#e2e8f0',
+        gradColor2: '#f8fafc',
+        gradAngle: 180,
+        overlayOpacity: 0,
+        vignette: 10,
+        textColor: '#0f172a',
+        textShadow: 0
+      }
+    ];
+
+    let state = { ...defaultState };
+    let savedThemes = JSON.parse(localStorage.getItem('church_studio_themes') || '[]');
+
+    const el = id => document.getElementById(id);
+
+    function render() {
+      // Background
+      const bgLayer = el('bgLayer');
+      if (state.bgType === 'solid') {
+        bgLayer.style.background = state.solidColor;
+        bgLayer.style.backgroundImage = 'none';
+      } else if (state.bgType === 'gradient') {
+        bgLayer.style.background = `linear-gradient(${state.gradAngle}deg, ${state.gradColor1}, ${state.gradColor2})`;
+      } else {
+        bgLayer.style.backgroundColor = '#0b0d12';
+        bgLayer.style.backgroundImage = state.bgImage ? `url("${state.bgImage}")` : 'none';
+      }
+      bgLayer.style.filter = `blur(${state.bgBlur}px) brightness(${state.bgBrightness}%) saturate(${state.bgSaturation}%)`;
+
+      // Overlay
+      el('overlayLayer').style.background = state.overlayColor;
+      el('overlayLayer').style.opacity = state.overlayOpacity / 100;
+
+      // Vignette
+      el('vignetteLayer').style.background = `radial-gradient(circle, rgba(0,0,0,0) 40%, rgba(0,0,0,${state.vignette / 100}) 100%)`;
+
+      // Grain
+      el('grainLayer').style.opacity = state.grain / 100;
+
+      // Preview Box & Typography
+      const pBox = el('previewBox');
+      pBox.style.background = `rgba(0, 0, 0, ${state.cardOpacity / 100})`;
+      pBox.style.backdropFilter = state.cardBlur > 0 ? `blur(${state.cardBlur}px)` : 'none';
+      pBox.style.border = state.cardOpacity > 5 ? '1px solid rgba(255,255,255,0.14)' : 'none';
+
+      const pTitle = el('previewTitle');
+      pTitle.style.fontFamily = state.fontFamily;
+      pTitle.style.color = state.textColor;
+      pTitle.style.fontSize = `${state.fontSize}px`;
+      pTitle.style.textShadow = state.textShadow > 0
+        ? `0 4px ${state.textShadow}px rgba(0,0,0,0.75)`
+        : 'none';
+
+      el('previewSub').style.fontFamily = state.fontFamily;
+      el('previewSub').style.color = state.textColor;
+
+      // Sync labels
+      el('valGradAngle').textContent = `${state.gradAngle}°`;
+      el('valOverlayOpacity').textContent = `${state.overlayOpacity}%`;
+      el('valBlur').textContent = `${state.bgBlur}px`;
+      el('valBrightness').textContent = `${state.bgBrightness}%`;
+      el('valSaturation').textContent = `${state.bgSaturation}%`;
+      el('valVignette').textContent = `${state.vignette}%`;
+      el('valGrain').textContent = `${state.grain}%`;
+      el('valFontSize').textContent = `${state.fontSize}px`;
+      el('valTextShadow').textContent = `${state.textShadow}px`;
+      el('valCardOpacity').textContent = `${state.cardOpacity}%`;
+      el('valCardBlur').textContent = `${state.cardBlur}px`;
+    }
+
+    function syncInputs() {
+      el('themeName').value = state.name;
+      el('solidColor').value = state.solidColor;
+      el('gradColor1').value = state.gradColor1;
+      el('gradColor2').value = state.gradColor2;
+      el('gradAngle').value = state.gradAngle;
+      el('overlayColor').value = state.overlayColor;
+      el('overlayOpacity').value = state.overlayOpacity;
+      el('bgBlur').value = state.bgBlur;
+      el('bgBrightness').value = state.bgBrightness;
+      el('bgSaturation').value = state.bgSaturation;
+      el('vignette').value = state.vignette;
+      el('grain').value = state.grain;
+      el('fontFamily').value = state.fontFamily;
+      el('textColor').value = state.textColor;
+      el('fontSize').value = state.fontSize;
+      el('textShadow').value = state.textShadow;
+      el('cardOpacity').value = state.cardOpacity;
+      el('cardBlur').value = state.cardBlur;
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.bgtype === state.bgType);
+      });
+      el('ctrlSolid').style.display = state.bgType === 'solid' ? 'flex' : 'none';
+      el('ctrlGradient').style.display = state.bgType === 'gradient' ? 'flex' : 'none';
+      el('ctrlImage').style.display = state.bgType === 'image' ? 'flex' : 'none';
+    }
+
+    function bindInput(id, key, isNumber = false) {
+      el(id).addEventListener('input', e => {
+        state[key] = isNumber ? Number(e.target.value) : e.target.value;
+        render();
+      });
+    }
+
+    bindInput('themeName', 'name');
+    bindInput('solidColor', 'solidColor');
+    bindInput('gradColor1', 'gradColor1');
+    bindInput('gradColor2', 'gradColor2');
+    bindInput('gradAngle', 'gradAngle', true);
+    bindInput('overlayColor', 'overlayColor');
+    bindInput('overlayOpacity', 'overlayOpacity', true);
+    bindInput('bgBlur', 'bgBlur', true);
+    bindInput('bgBrightness', 'bgBrightness', true);
+    bindInput('bgSaturation', 'bgSaturation', true);
+    bindInput('vignette', 'vignette', true);
+    bindInput('grain', 'grain', true);
+    bindInput('fontFamily', 'fontFamily');
+    bindInput('textColor', 'textColor');
+    bindInput('fontSize', 'fontSize', true);
+    bindInput('textShadow', 'textShadow', true);
+    bindInput('cardOpacity', 'cardOpacity', true);
+    bindInput('cardBlur', 'cardBlur', true);
+
+    // Tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.bgType = btn.dataset.bgtype;
+        syncInputs();
+        render();
+      });
+    });
+
+    // Background image URL & File
+    el('bgImageUrl').addEventListener('input', e => {
+      state.bgImage = e.target.value.trim();
+      render();
+    });
+
+    el('bgImageFile').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.bgImage = ev.target.result;
+        render();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Presets
+    function renderPresets() {
+      const grid = el('presetsGrid');
+      grid.innerHTML = '';
+      presets.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'preset-card';
+        div.style.background = `linear-gradient(${p.gradAngle}deg, ${p.gradColor1}, ${p.gradColor2})`;
+        div.innerHTML = `<span>${p.name}</span>`;
+        div.addEventListener('click', () => {
+          state = { ...state, ...defaultState, ...p, bgType: 'gradient' };
+          syncInputs();
+          render();
+        });
+        grid.appendChild(div);
+      });
+    }
+
+    // Saved Themes
+    function renderSaved() {
+      const list = el('savedList');
+      if (savedThemes.length === 0) {
+        list.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted);">Nenhum tema salvo ainda.</div>';
+        return;
+      }
+      list.innerHTML = '';
+      savedThemes.forEach((t, idx) => {
+        const item = document.createElement('div');
+        item.className = 'saved-item';
+        const swatchBg = t.bgType === 'solid'
+          ? t.solidColor
+          : `linear-gradient(${t.gradAngle}deg, ${t.gradColor1}, ${t.gradColor2})`;
+        item.innerHTML = `
+          <div class="saved-item-info">
+            <div class="saved-swatch" style="background:${swatchBg}"></div>
+            <div class="saved-name">${t.name || 'Sem nome'}</div>
+          </div>
+          <button class="delete-btn" title="Excluir">✕</button>
+        `;
+        item.querySelector('.saved-item-info').addEventListener('click', () => {
+          state = { ...t };
+          syncInputs();
+          render();
+        });
+        item.querySelector('.delete-btn').addEventListener('click', e => {
+          e.stopPropagation();
+          savedThemes.splice(idx, 1);
+          localStorage.setItem('church_studio_themes', JSON.stringify(savedThemes));
+          renderSaved();
+        });
+        list.appendChild(item);
+      });
+    }
+
+    el('btnSave').addEventListener('click', () => {
+      savedThemes.unshift({ ...state });
+      localStorage.setItem('church_studio_themes', JSON.stringify(savedThemes));
+      renderSaved();
+    });
+
+    el('btnReset').addEventListener('click', () => {
+      state = { ...defaultState };
+      syncInputs();
+      render();
+    });
+
+    // Export JSON
+    el('btnExport').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${(state.name || 'tema').toLowerCase().replace(/\s+/g, '-')}.json`;
+      a.click();
+    });
+
+    // Import JSON
+    el('btnImport').addEventListener('click', () => el('importFile').click());
+    el('importFile').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          state = { ...defaultState, ...parsed };
+          syncInputs();
+          render();
+        } catch {
+          alert('Arquivo JSON inválido.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    renderPresets();
+    renderSaved();
+    syncInputs();
+    render();
+  </script>
+</body>
+</html>
